@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo3D — AI-Powered 3D Logo Generator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #010214;
+    --navy: #0312 6b;
+    --blue: #0a74e8;
+    --gold: #d19a0a;
+    --glow-blue: rgba(10, 116, 232, 0.6);
+    --glow-gold: rgba(209, 154, 10, 0.5);
+    --ui-bg: rgba(1, 4, 22, 0.85);
+    --border: rgba(10, 116, 232, 0.25);
+    --text: #cde4ff;
+    --muted: rgba(180, 200, 230, 0.55);
+    --radius: 12px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  #app {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    grid-template-rows: 60px 1fr;
+    height: 100vh;
+  }
+
+  /* ── Header ────────────────────────────────────────────────── */
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--ui-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-mark svg { width: 28px; height: 28px; }
+  .logo-mark span em { color: var(--blue); font-style: normal; }
+  .logo-mark span strong { color: var(--gold); }
+
+  .badge {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+
+  /* ── Left panel ─────────────────────────────────────────────── */
+  #panel {
+    background: var(--ui-bg);
+    border-right: 1px solid var(--border);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    backdrop-filter: blur(12px);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* ── Tab bar ─────────────────────────────────────────────────── */
+  .tab-bar {
+    display: flex;
+    background: rgba(10, 116, 232, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    background: rgba(10, 116, 232, 0.25);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(10, 116, 232, 0.3);
+  }
+
+  #tab-speak.active {
+    background: rgba(124, 58, 237, 0.30);
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);
+  }
+
+  /* ── Face drop zone ───────────────────────────────────────────── */
+  #face-drop {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  #face-drop:hover, #face-drop.drag-over {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.07);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.25);
+  }
+
+  #face-drop svg { opacity: 0.4; margin-bottom: 8px; }
+  #face-drop p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  #face-drop p strong { color: #7c3aed; }
+
+  #face-preview {
+    width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: none;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Video player (speaking avatar result) ────────────────────── */
+  #video-panel {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, #0d0520 0%, #010214 70%);
+    z-index: 5;
+  }
+
+  #video-panel.visible { display: flex; }
+
+  #avatar-video {
+    max-width: 90%;
+    max-height: 78vh;
+    border-radius: 16px;
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.4), 0 0 120px rgba(124, 58, 237, 0.15);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+  }
+
+  #video-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .vid-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+    background: rgba(1,4,22,0.7);
+    color: var(--text);
+  }
+
+  .vid-btn:hover { border-color: #7c3aed; color: #c4b5fd; }
+  .vid-btn.primary { background: rgba(124,58,237,0.25); border-color: #7c3aed; }
+
+  /* ── Speaking avatar loading overlay ─────────────────────────── */
+  #speak-loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(1, 2, 20, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 6;
+  }
+
+  #speak-loading.visible { display: flex; }
+
+  #speak-ring {
+    width: 72px; height: 72px;
+    border: 3px solid rgba(124, 58, 237, 0.2);
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+  }
+
+  #speak-stage-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  #speak-progress-bar {
+    width: 220px;
+    height: 3px;
+    background: rgba(124,58,237,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  #speak-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.8s ease;
+  }
+
+  /* ── Drop zone (reused for logo tab) ─────────────────────────── */
+  #drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  #drop-zone:hover, #drop-zone.drag-over {
+    border-color: var(--blue);
+    background: rgba(10, 116, 232, 0.07);
+    box-shadow: 0 0 24px var(--glow-blue);
+  }
+
+  #drop-zone svg { opacity: 0.4; margin-bottom: 10px; }
+
+  #drop-zone p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  #drop-zone p strong { color: var(--blue); }
+
+  #file-input { display: none; }
+
+  #preview-img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: none;
+    margin-top: 12px;
+  }
+
+  /* ── Generate button ─────────────────────────────────────────── */
+  #gen-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0a74e8 0%, #0644a8 100%);
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(10, 116, 232, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #gen-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(10, 116, 232, 0.5); }
+  #gen-btn:active { transform: translateY(0); }
+  #gen-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  #gen-btn .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  /* ── Demo button ──────────────────────────────────────────────── */
+  #demo-btn {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  #demo-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── Progress log ─────────────────────────────────────────────── */
+  #log {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+    flex: 1;
+    min-height: 80px;
+  }
+
+  .log-entry { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .log-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .log-dot.analyzing { background: #f0c040; box-shadow: 0 0 6px #f0c040; }
+  .log-dot.scripting  { background: #40a8f0; box-shadow: 0 0 6px #40a8f0; }
+  .log-dot.rendering  { background: #f04090; box-shadow: 0 0 6px #f04090; animation: pulse 1s infinite; }
+  .log-dot.done       { background: #40f090; box-shadow: 0 0 6px #40f090; }
+  .log-dot.error      { background: #f04040; box-shadow: 0 0 6px #f04040; }
+  .log-dot.info       { background: rgba(180,200,230,0.4); }
+
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ── Params card ─────────────────────────────────────────────── */
+  #params-card {
+    background: rgba(10, 116, 232, 0.06);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: none;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .param-row { display: flex; justify-content: space-between; }
+  .param-key { color: var(--muted); }
+  .param-val { color: var(--text); font-weight: 500; }
+
+  /* ── Shader controls ──────────────────────────────────────────── */
+  .control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .control-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--glow-blue);
+    cursor: pointer;
+  }
+
+  .toggle-btn {
+    background: rgba(10, 116, 232, 0.12);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toggle-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ── 3D viewport ────────────────────────────────────────────── */
+  #viewport {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 40%, #020b2e 0%, #010214 70%);
+    overflow: hidden;
+  }
+
+  #canvas3d {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  /* ── View preset toolbar ─────────────────────────────────────── */
+  #view-toolbar {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+    background: rgba(1, 4, 22, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 5px 10px;
+    backdrop-filter: blur(10px);
+  }
+
+  .view-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+
+  .view-btn:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: rgba(10, 116, 232, 0.12);
+  }
+
+  .view-btn.active {
+    background: rgba(10, 116, 232, 0.22);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(10, 116, 232, 0.3);
+  }
+
+  /* ── Camera reset button ─────────────────────────────────────── */
+  #reset-cam {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(1, 4, 22, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 6px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.18s;
+    z-index: 10;
+    letter-spacing: 0.5px;
+  }
+  #reset-cam:hover { color: var(--text); border-color: var(--blue); }
+
+  /* ── Auto-rotate toggle ──────────────────────────────────────── */
+  #autorotate-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(1, 4, 22, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 6px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.18s;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #autorotate-btn:hover { color: var(--text); border-color: var(--blue); }
+  #autorotate-btn.active { border-color: var(--blue); color: var(--blue); }
+  #autorotate-btn .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+    animation: none;
+  }
+  #autorotate-btn.active .dot { animation: pulse 1s infinite; }
+
+  /* ── Viewport overlay ────────────────────────────────────────── */
+  #viewport-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    pointer-events: none;
+  }
+
+  #loading-ring {
+    width: 64px; height: 64px;
+    border: 3px solid rgba(10, 116, 232, 0.2);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+    display: none;
+  }
+
+  #viewport-status {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    background: rgba(1,4,22,0.6);
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+
+  /* ── Corner HUD ───────────────────────────────────────────────── */
+  #hud {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.7;
+    pointer-events: none;
+    background: rgba(1,4,22,0.55);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(10,116,232,0.12);
+  }
+
+  /* ── Orbit hint bar ──────────────────────────────────────────── */
+  #orbit-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 1s;
+    pointer-events: none;
+    background: rgba(1,4,22,0.6);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── Scanlines overlay ────────────────────────────────────────── */
+  #scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.04) 3px,
+      rgba(0, 0, 0, 0.04) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-mark">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 2 L26 22 L2 22 Z" fill="none" stroke="#0a74e8" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="3" fill="#d19a0a"/>
+        <path d="M14 5 Q18 11 14 14 Q10 17 14 23" stroke="#0a74e8" stroke-width="1" fill="none" opacity="0.6"/>
+      </svg>
+      <span><em>Logo</em><strong>3D</strong></span>
+    </div>
+    <div class="badge">Powered by Claude Vision + Blender GPU</div>
+  </header>
+
+  <!-- Left Panel -->
+  <aside id="panel">
+
+    <!-- Tab switcher -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-logo" onclick="switchTab('logo')">3D Logo</button>
+      <button class="tab-btn"        id="tab-speak" onclick="switchTab('speak')">Speaking Avatar</button>
+    </div>
+
+    <!-- ══ TAB: 3D Logo ══ -->
+    <div id="pane-logo">
+      <div>
+        <div class="section-label">Upload Logo</div>
+        <div id="drop-zone" onclick="document.getElementById('file-input').click()">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="8" y="8" width="24" height="24" rx="4" stroke="#0a74e8" stroke-width="1.5"/>
+            <path d="M20 14 L20 26 M14 20 L26 20" stroke="#0a74e8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p>Drop your logo image here<br><strong>or click to browse</strong><br>PNG, JPG, SVG, WebP</p>
+          <img id="preview-img" alt="preview"/>
+        </div>
+        <input type="file" id="file-input" accept="image/*">
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button id="gen-btn" onclick="generate()" disabled>
+          Generate 3D Model
+          <span class="spinner" id="spinner"></span>
+        </button>
+      </div>
+
+      <button id="demo-btn" onclick="loadDemo()">Load TrigunAI Demo</button>
+
+      <div>
+        <div class="section-label">Pipeline</div>
+        <div id="log">
+          <div class="log-entry"><div class="log-dot info"></div><span>Upload a logo to begin…</span></div>
+        </div>
+      </div>
+
+      <div id="params-card">
+        <div class="section-label" style="margin-bottom:6px">Detected Parameters</div>
+        <div id="params-body"></div>
+      </div>
+
+      <div>
+        <div class="section-label">Shader Controls</div>
+        <div class="control-row">
+          <span class="control-label">Bloom</span>
+          <input type="range" id="ctrl-bloom" min="0" max="3" step="0.05" value="1.2" oninput="updateShader('bloom', this.value)">
+        </div>
+        <div class="control-row">
+          <span class="control-label">Rim Glow</span>
+          <input type="range" id="ctrl-rim" min="0" max="5" step="0.1" value="2.5" oninput="updateShader('rim', this.value)">
+        </div>
+        <div class="control-row">
+          <span class="control-label">Rotation Speed</span>
+          <input type="range" id="ctrl-speed" min="0" max="2" step="0.05" value="0.4" oninput="updateShader('speed', this.value)">
+        </div>
+        <div class="control-row">
+          <span class="control-label">Aberration</span>
+          <input type="range" id="ctrl-aberr" min="0" max="0.02" step="0.001" value="0.005" oninput="updateShader('aberr', this.value)">
+        </div>
+        <div class="control-row">
+          <span class="control-label">Vignette</span>
+          <button class="toggle-btn active" id="toggle-vignette" onclick="toggleFX('vignette')">On</button>
+          <span class="control-label">Wireframe</span>
+          <button class="toggle-btn" id="toggle-wire" onclick="toggleFX('wire')">Off</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TAB: Speaking Avatar ══ -->
+    <div id="pane-speak" style="display:none">
+      <div>
+        <div class="section-label">Face Photo</div>
+        <div id="face-drop" onclick="document.getElementById('face-input').click()">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="14" r="6" stroke="#0a74e8" stroke-width="1.5"/>
+            <path d="M8 34 C8 26 32 26 32 34" stroke="#0a74e8" stroke-width="1.5" fill="none"/>
+          </svg>
+          <p>Upload a clear face photo<br><strong>or click to browse</strong><br>PNG, JPG — front-facing works best</p>
+          <img id="face-preview" alt="face preview"/>
+        </div>
+        <input type="file" id="face-input" accept="image/*">
+      </div>
+
+      <div>
+        <div class="section-label">Text to Speak</div>
+        <textarea id="speak-text" rows="4"
+          placeholder="Type anything for the avatar to say…"
+          style="width:100%;background:rgba(10,116,232,0.06);border:1px solid var(--border);border-radius:8px;
+                 color:var(--text);font-size:13px;padding:10px;resize:vertical;line-height:1.6;
+                 font-family:inherit;outline:none;"></textarea>
+      </div>
+
+      <div>
+        <div class="section-label">Voice</div>
+        <select id="voice-select"
+          style="width:100%;background:rgba(10,116,232,0.06);border:1px solid var(--border);
+                 border-radius:8px;color:var(--text);font-size:12px;padding:8px;outline:none;">
+          <option value="en-US-AriaNeural">Aria (US Female) — Natural</option>
+          <option value="en-US-GuyNeural">Guy (US Male)</option>
+          <option value="en-US-JennyNeural">Jenny (US Female)</option>
+          <option value="en-GB-SoniaNeural">Sonia (UK Female)</option>
+          <option value="en-GB-RyanNeural">Ryan (UK Male)</option>
+          <option value="en-AU-NatashaNeural">Natasha (AU Female)</option>
+          <option value="en-IN-NeerjaNeural">Neerja (IN Female)</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="flex:1">
+          <div class="section-label">Speed</div>
+          <input type="range" id="speak-rate" min="-50" max="50" step="5" value="0"
+            style="width:100%" oninput="document.getElementById('rate-val').textContent=this.value+'%'">
+          <div style="font-size:10px;color:var(--muted);text-align:center"><span id="rate-val">0%</span></div>
+        </div>
+        <div style="flex:1">
+          <div class="section-label">Quality</div>
+          <select id="enhancer-select"
+            style="width:100%;background:rgba(10,116,232,0.06);border:1px solid var(--border);
+                   border-radius:8px;color:var(--text);font-size:12px;padding:8px;outline:none;">
+            <option value="gfpgan">GFPGAN (HD face)</option>
+            <option value="">None (fast)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="speak-btn" onclick="generateLipSync()" disabled
+        style="width:100%;padding:14px;background:linear-gradient(135deg,#7c3aed,#4f1d96);
+               border:none;border-radius:var(--radius);color:#fff;font-size:14px;font-weight:600;
+               cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(124,58,237,0.4);
+               position:relative;overflow:hidden;">
+        Generate Speaking Avatar
+        <span class="spinner" id="speak-spinner"></span>
+      </button>
+
+      <div>
+        <div class="section-label">Status</div>
+        <div id="speak-log">
+          <div class="log-entry"><div class="log-dot info"></div><span>Upload a face photo to begin…</span></div>
+        </div>
+      </div>
+
+      <!-- GPU status indicator -->
+      <div id="gpu-status"
+        style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:4px;">
+        <span id="gpu-dot" style="width:6px;height:6px;border-radius:50%;background:rgba(180,200,230,0.3);display:inline-block"></span>
+        <span id="gpu-label">Checking GPU…</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- 3D Viewport -->
+  <main id="viewport">
+    <canvas id="canvas3d"></canvas>
+    <div id="scanlines"></div>
+
+    <!-- View preset toolbar (top-center) -->
+    <div id="view-toolbar">
+      <button class="view-btn" onclick="setView('iso')" id="vbtn-iso">⬡ Iso</button>
+      <button class="view-btn" onclick="setView('front')" id="vbtn-front">▣ Front</button>
+      <button class="view-btn" onclick="setView('side')" id="vbtn-side">◧ Side</button>
+      <button class="view-btn" onclick="setView('top')" id="vbtn-top">⬜ Top</button>
+      <button class="view-btn" onclick="setView('bottom45')" id="vbtn-bottom45">↗ ¾ Low</button>
+    </div>
+
+    <!-- Auto-rotate toggle (top-left) -->
+    <button id="autorotate-btn" onclick="toggleAutoRotate()" title="Toggle auto-rotate">
+      <span class="dot"></span> Auto-Rotate
+    </button>
+
+    <!-- Reset camera (top-right) -->
+    <button id="reset-cam" onclick="setView('iso')" title="Reset camera">↺ Reset</button>
+
+    <!-- Speaking avatar video panel (overlays canvas when active) -->
+    <div id="video-panel">
+      <video id="avatar-video" controls playsinline></video>
+      <div id="video-actions">
+        <button class="vid-btn" onclick="downloadVideo()">⬇ Download MP4</button>
+        <button class="vid-btn primary" onclick="backTo3D()">← Back to 3D</button>
+      </div>
+    </div>
+
+    <!-- Speaking avatar generation loading overlay -->
+    <div id="speak-loading">
+      <div id="speak-ring"></div>
+      <div id="speak-stage-label">Connecting to GPU…</div>
+      <div id="speak-progress-bar"><div id="speak-progress-fill"></div></div>
+    </div>
+
+    <div id="viewport-overlay">
+      <div id="loading-ring"></div>
+      <div id="viewport-status">Load TrigunAI Demo or upload your logo</div>
+    </div>
+    <div id="orbit-hint">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-DRAG TO PAN</div>
+    <div id="hud">
+      <div id="hud-fps">— fps</div>
+      <div id="hud-tri">— triangles</div>
+      <div id="hud-view">— view</div>
+      <div>WebGL 2 · GLSL 300 es</div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.getElementById('pane-logo').style.display  = tab === 'logo'  ? 'flex' : 'none';
+  document.getElementById('pane-speak').style.display = tab === 'speak' ? 'flex' : 'none';
+  document.getElementById('tab-logo').classList.toggle('active',  tab === 'logo');
+  document.getElementById('tab-speak').classList.toggle('active', tab === 'speak');
+
+  // Show/hide 3D canvas controls based on tab
+  const vpControls = ['view-toolbar','autorotate-btn','reset-cam','hud','orbit-hint'];
+  vpControls.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = tab === 'logo' ? '' : 'none';
+  });
+
+  // If switching to speak tab, hide video panel and show canvas
+  if (tab === 'logo') {
+    document.getElementById('video-panel').classList.remove('visible');
+    document.getElementById('speak-loading').classList.remove('visible');
+  }
+}
+
+// Make pane-logo flex column by default
+document.getElementById('pane-logo').style.display  = 'flex';
+document.getElementById('pane-speak').style.display = 'none';
+['pane-logo','pane-speak'].forEach(id => {
+  document.getElementById(id).style.flexDirection = 'column';
+  document.getElementById(id).style.gap = '16px';
+  document.getElementById(id).style.overflowY = 'auto';
+  document.getElementById(id).style.flex = '1';
+});
+
+// ── GPU health check ──────────────────────────────────────────────────────────
+async function checkGPU() {
+  const dot   = document.getElementById('gpu-dot');
+  const label = document.getElementById('gpu-label');
+  try {
+    const r = await fetch('/lipsync/health', { signal: AbortSignal.timeout(6000) });
+    const d = await r.json();
+    if (d.status === 'ok') {
+      dot.style.background = '#40f090';
+      dot.style.boxShadow  = '0 0 6px #40f090';
+      label.textContent    = 'GPU ready · Tesla T4 · SadTalker online';
+    } else {
+      dot.style.background = '#f0c040';
+      label.textContent    = 'GPU degraded: ' + (d.error || 'unknown');
+    }
+  } catch {
+    dot.style.background = '#f04040';
+    dot.style.boxShadow  = '0 0 6px #f04040';
+    label.textContent    = 'GPU offline — check Azure machine';
+  }
+}
+checkGPU();
+
+// ── Face photo upload ─────────────────────────────────────────────────────────
+let _faceFile = null;
+
+document.getElementById('face-input').addEventListener('change', e => {
+  if (e.target.files[0]) selectFace(e.target.files[0]);
+});
+
+const faceDropZone = document.getElementById('face-drop');
+faceDropZone.addEventListener('dragover',  e => { e.preventDefault(); faceDropZone.classList.add('drag-over'); });
+faceDropZone.addEventListener('dragleave', () => faceDropZone.classList.remove('drag-over'));
+faceDropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  faceDropZone.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) selectFace(e.dataTransfer.files[0]);
+});
+
+function selectFace(f) {
+  _faceFile = f;
+  const preview = document.getElementById('face-preview');
+  preview.style.display = 'block';
+  preview.src = URL.createObjectURL(f);
+  document.getElementById('speak-btn').disabled = false;
+  speakLog('info', `Photo: ${f.name} (${(f.size/1024).toFixed(1)} KB)`);
+}
+
+function speakLog(stage, msg) {
+  const el    = document.getElementById('speak-log');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = `<div class="log-dot ${stage}"></div><span>${msg}</span>`;
+  el.appendChild(entry);
+  el.scrollTop = el.scrollHeight;
+}
+
+// ── Generate lip sync ─────────────────────────────────────────────────────────
+let _videoBlob = null;
+
+async function generateLipSync() {
+  if (!_faceFile) return;
+
+  const text = document.getElementById('speak-text').value.trim();
+  if (!text) { speakLog('error', 'Please enter text to speak'); return; }
+
+  const btn = document.getElementById('speak-btn');
+  btn.disabled = true;
+  document.getElementById('speak-spinner').style.display = 'block';
+
+  // Show loading overlay on viewport
+  const loading  = document.getElementById('speak-loading');
+  const stageEl  = document.getElementById('speak-stage-label');
+  const fillEl   = document.getElementById('speak-progress-fill');
+  loading.classList.add('visible');
+  document.getElementById('video-panel').classList.remove('visible');
+
+  // Animated fake progress while waiting
+  const stages = [
+    { pct: 8,  msg: 'Sending photo to GPU server…' },
+    { pct: 18, msg: 'Generating speech audio (edge-tts)…' },
+    { pct: 35, msg: 'Loading SadTalker model…' },
+    { pct: 55, msg: 'Extracting facial landmarks…' },
+    { pct: 72, msg: 'Rendering lip-sync frames…' },
+    { pct: 88, msg: 'Enhancing with GFPGAN…' },
+    { pct: 95, msg: 'Encoding MP4…' },
+  ];
+
+  let stageIdx = 0;
+  const progressInterval = setInterval(() => {
+    if (stageIdx < stages.length) {
+      const s = stages[stageIdx++];
+      stageEl.textContent  = s.msg;
+      fillEl.style.width   = s.pct + '%';
+      speakLog(stageIdx < 3 ? 'analyzing' : stageIdx < 6 ? 'rendering' : 'scripting', s.msg);
+    }
+  }, 3500);
+
+  try {
+    const voice    = document.getElementById('voice-select').value;
+    const rateRaw  = document.getElementById('speak-rate').value;
+    const rate     = (rateRaw >= 0 ? '+' : '') + rateRaw + '%';
+    const enhancer = document.getElementById('enhancer-select').value;
+
+    const form = new FormData();
+    form.append('image',    _faceFile);
+    form.append('text',     text);
+    form.append('voice',    voice);
+    form.append('rate',     rate);
+    form.append('pitch',    '+0Hz');
+    form.append('enhancer', enhancer);
+    form.append('still',    'true');
+    form.append('preprocess', 'crop');
+
+    speakLog('info', 'Sending to GPU (Tesla T4)…');
+    const res = await fetch('/lipsync/speak', { method: 'POST', body: form });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: res.statusText }));
+      throw new Error(err.error || res.statusText);
+    }
+
+    const blob = await res.blob();
+    _videoBlob = blob;
+
+    clearInterval(progressInterval);
+    fillEl.style.width  = '100%';
+    stageEl.textContent = 'Done! Rendering video…';
+    speakLog('done', 'Lip sync complete! Playing video…');
+
+    await new Promise(r => setTimeout(r, 400));
+
+    // Show video
+    loading.classList.remove('visible');
+    const videoEl = document.getElementById('avatar-video');
+    videoEl.src   = URL.createObjectURL(blob);
+    document.getElementById('video-panel').classList.add('visible');
+    videoEl.play();
+
+  } catch (err) {
+    clearInterval(progressInterval);
+    loading.classList.remove('visible');
+    speakLog('error', 'Failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    document.getElementById('speak-spinner').style.display = 'none';
+  }
+}
+
+function downloadVideo() {
+  if (!_videoBlob) return;
+  const a = document.createElement('a');
+  a.href     = URL.createObjectURL(_videoBlob);
+  a.download = 'lipsync_avatar.mp4';
+  a.click();
+}
+
+function backTo3D() {
+  document.getElementById('video-panel').classList.remove('visible');
+  const v = document.getElementById('avatar-video');
+  v.pause();
+  v.src = '';
+  switchTab('logo');
+  document.getElementById('tab-logo').classList.add('active');
+  document.getElementById('tab-speak').classList.remove('active');
+}
+</script>
+
+<!-- Three.js via CDN -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="/static/viewer.js"></script>
+</body>
+</html>

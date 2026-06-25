@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Antigravity Controller</title>
+<style>
+body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+}
+
+.container {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.command-list {
+    margin-bottom: 20px;
+}
+
+.command-item {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 5px;
+    background-color: #f9f9f9;
+}
+
+label, input, select, button {
+    display: block;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Add some hover effect */
+button:hover {
+    background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Antigravity - Control Panel</h1>
+    <p>Access is in development for 2/2026 - stay tuned.</p>
+
+    <div class="command-list" id="commandList">
+        <h2>Available Commands</h2>
+    </div>
+
+
+    <script>
+        // Static command list for now (expand with API later) (TEST AREA)
+        const commands = [
+            { name: "Test Status", description: "Checks the status of the antigravity system.", command: "antigravity.status" },
+            { name: "Animate Avatar", description: "Plays a default animation for avatar. Default - Listening", command: "antigravity.animate" },
+            { name: "Perform Lypsynch", description: "Runs lip synch generator from audio", command: "antigravity.lipsync" },
+        ];
+
+        const commandListDiv = document.getElementById("commandList");
+
+        commands.forEach(command => {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "command-item";
+
+            const title = document.createElement("h3");
+            title.textContent = command.name;
+            itemDiv.appendChild(title);
+
+            const desc = document.createElement("p");
+            desc.textContent = command.description;
+            itemDiv.appendChild(desc);
+
+            const button = document.createElement("button");
+            button.textContent = "Run";
+            button.onclick = function() { executeCommand(command.command) };
+            itemDiv.appendChild(button);
+
+            commandListDiv.appendChild(itemDiv);
+        });
+
+
+        function executeCommand(name) {
+           console.log("Button Selected!", name);
+        // ADD API HERE SO OPENCLAW can use the python - check python examples
+          alert("This function is a demo - coming soon!");
+            //alert("Executing command: " + command);
+            // Add API logic here to trigger commands on your local server
+        }
+
+        // TODO: Add functionality to add/remove/edit commands (requires API calls)
+    </script>
+
+    <h2>Next Steps</h2>
+    <p>Make this happen! For now this just tells u that it is not complete</p>
+</div>
+</body>
+</html>

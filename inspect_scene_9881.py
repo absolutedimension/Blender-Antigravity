@@ -1,0 +1,81 @@
+import socket
+import json
+
+HOST = 'localhost'
+PORT = 9881
+
+def inspect_scene():
+    blender_script = """
+import bpy
+import json
+
+data = {}
+
+# Inspect Shape Keys
+meshes_with_shapes = {}
+for obj in bpy.data.objects:
+    if obj.type == 'MESH':
+        if obj.data.shape_keys:
+            # Just get the names, maybe filter for pertinent ones if too many
+            keys = [kb.name for kb in obj.data.shape_keys.key_blocks]
+            meshes_with_shapes[obj.name] = keys
+data['meshes_with_shapes'] = meshes_with_shapes
+
+# Inspect Armature Bones (specifically hands/fingers)
+armature = None
+for obj in bpy.data.objects:
+    if obj.type == 'ARMATURE':
+        armature = obj
+        break
+
+bones = []
+if armature:
+    for bone in armature.pose.bones:
+        # Check for key bones we use
+        if any(k in bone.name for k in ["Hand", "Thumb", "Index", "Arm", "Forearm", "Head"]):
+            bones.append(bone.name)
+data['bones'] = sorted(list(set(bones)))
+data['armature_name'] = armature.name if armature else "None"
+
+print("JSON_START")
+print(json.dumps(data, indent=2))
+print("JSON_END")
+"""
+
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(10)
+            print(f"Connecting to Blender MCP at {HOST}:{PORT}...")
+            s.connect((HOST, PORT))
+            
+            command = {
+                "type": "execute_code",
+                "params": {
+                    "code": blender_script
+                }
+            }
+            
+            s.sendall((json.dumps(command) + "\n").encode('utf-8'))
+            
+            response = ""
+            while True:
+                try:
+                    chunk = s.recv(4096).decode('utf-8')
+                    if not chunk: break
+                    response += chunk
+                except socket.timeout:
+                    break
+            
+            # Extract JSON from stdout if possible
+            try:
+                res_obj = json.loads(response)
+                valid_output = res_obj.get("result", {}).get("result", "")
+                print(valid_output)
+            except:
+                print("Raw Response:", response)
+
+    except Exception as e:
+        print(f"Error: {e}")
+
+if __name__ == "__main__":
+    inspect_scene()

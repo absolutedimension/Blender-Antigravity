@@ -1,0 +1,41 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [01:14:34.475, client_lib.py:125]
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:30:49)
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+WARN (bgl): source/blender/python/generic/bgl.cc:2673 BPyInit_bgl: 'bgl' imported without an OpenGL backend. Please update your add-ons to use the 'gpu' module.
+BlenderMCP addon registered
+register_class(...):
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+Created history step 3bef56f9-0481-4717-b596-d084a11cd274
+ℹ️  blenderkit: Created new search history step [01:14:34.527, search.py:1736]
+[  0.06s] ground + path ribbon
+[  0.08s] crystals done
+[  0.16s] trunk done
+[  1.15s] branches+leaves done, objs=2107
+[  1.23s] strands done, objs=2169
+[  1.25s] glow patches done, objs=2289
+[  1.41s] flowers done, objs=2805
+[  2.48s] water+lily done, objs=2842
+[  7.79s] moon crescent applied
+[  8.64s] mountains done
+[  8.66s] fireflies done, objs=2948
+RNA_float_set: NodeSocket.default_value not found.
+RNA_float_set: NodeSocket.default_value not found.
+Fra:1 Mem:213.52M (Peak 213.52M) | Time:00:09.63 | Rendering 1 / 91 samples
+Fra:1 Mem:213.60M (Peak 213.60M) | Time:00:28.55 | Rendering 25 / 91 samples
+Fra:1 Mem:213.60M (Peak 213.60M) | Time:00:49.87 | Rendering 50 / 91 samples
+Fra:1 Mem:213.67M (Peak 213.67M) | Time:01:12.57 | Rendering 75 / 91 samples
+Fra:1 Mem:213.67M (Peak 213.67M) | Time:01:27.99 | Rendering 91 / 91 samples
+Fra:1 Mem:176.81M (Peak 245.24M) | Time:01:29.43 | Compositing
+Saved: '/Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene_preview.png'
+Time: 01:32.73 (Saving: 00:01.71)
+
+Info: Saved as "vr_scene.blend"
+✓ Saved /Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene.blend
+✓ Preview rendered: /Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene_preview.png
+Mesh objects: 2949   Total tris: 76602
+ℹ️  blenderkit: Unregistering BlenderKit add-on [01:16:30.945, __init__.py:2553]
+BlenderMCP addon unregistered
+
+Blender quit

@@ -1,0 +1,71 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [12:42:07.952, client_lib.py:125]
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:30:49)
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+WARN (bgl): source/blender/python/generic/bgl.cc:2673 BPyInit_bgl: 'bgl' imported without an OpenGL backend. Please update your add-ons to use the 'gpu' module.
+BlenderMCP addon registered
+register_class(...):
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+Created history step f17a87b7-3442-411b-8099-bf199324e4d6
+ℹ️  blenderkit: Created new search history step [12:42:07.974, search.py:1736]
+ℹ️  blenderkit: Unregistering BlenderKit add-on [12:42:07.984, __init__.py:2553]
+BlenderMCP addon unregistered
+[  0.06s] clean scene initialised
+[  0.09s] pack has 6 objects (top): ['Temple Stairs', 'Temple Small', 'Temple Pillar', 'Temple Large', 'Temple Arch', 'Forest Tree Stump']
+[  0.91s] appended 6: ['Temple Stairs', 'Temple Small', 'Temple Pillar', 'Temple Large', 'Temple Arch', 'Forest Tree Stump']
+[  0.91s] placed 13 temple/stump pieces
+[  0.93s] made temple meshes single-user
+[  9.14s] decimated all to ratio=0.3
+[  9.14s] placed 12 lamp orbs
+[ 11.84s] resized 6 textures to ≤1024px
+[ 11.84s] parented all under SacredForestTemples empty
+[ 11.99s] FINAL: 25 mesh objs, 245458 tris  (Quest budget 300K)
+RNA_float_set: NodeSocket.default_value not found.
+Fra:1 Mem:238.02M (Peak 259.57M) | Time:00:03.16 | Rendering 1 / 32 samples
+Fra:1 Mem:238.10M (Peak 259.57M) | Time:00:10.35 | Rendering 25 / 32 samples
+Fra:1 Mem:238.10M (Peak 259.57M) | Time:00:12.54 | Rendering 32 / 32 samples
+Fra:1 Mem:204.23M (Peak 269.74M) | Time:00:12.79 | Compositing
+Saved: '/Users/deepakkumarrai/Documents/Blender-Antigravity/temples_preview.png'
+Time: 00:13.64 (Saving: 00:00.66)
+
+[ 25.69s] preview rendered: /Users/deepakkumarrai/Documents/Blender-Antigravity/temples_preview.png
+INFO Draco mesh compression is available, use library at /Applications/Blender.app/Contents/Resources/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.dylib
+12:42:34 | INFO: Starting glTF 2.0 export
+12:42:34 | INFO: Extracting primitive: mesh_0.001
+12:42:36 | INFO: Primitives created: 1
+12:42:36 | INFO: Extracting primitive: mesh_0.002
+12:42:36 | INFO: Primitives created: 1
+12:42:36 | INFO: Extracting primitive: mesh_0.004
+12:42:36 | INFO: Primitives created: 1
+12:42:36 | INFO: Extracting primitive: mesh_0.005
+12:42:36 | INFO: Primitives created: 1
+12:42:36 | INFO: Extracting primitive: mesh_0.003
+12:42:36 | INFO: Primitives created: 1
+12:42:36 | INFO: Extracting primitive: Cube.542
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | WARNING: Mesh Cube.400 is not valid, and may be exported wrongly
+12:42:38 | INFO: Extracting primitive: Cube.400
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | INFO: Extracting primitive: Cube.001
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | INFO: Extracting primitive: Cube.002
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | INFO: Extracting primitive: Cube.003
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | INFO: Extracting primitive: Cube.540
+12:42:38 | INFO: Primitives created: 1
+12:42:38 | WARNING: Mesh Cube.544 is not valid, and may be exported wrongly
+12:42:38 | INFO: Extracting primitive: Cube.544
+12:42:39 | INFO: Primitives created: 1
+12:42:39 | INFO: Extracting primitive: Cube.543
+12:42:39 | INFO: Primitives created: 1
+12:42:39 | INFO: Extracting primitive: TPL_LampG
+12:42:39 | INFO: Primitives created: 1
+12:42:39 | INFO: Extracting primitive: TPL_LampW
+12:42:39 | INFO: Primitives created: 1
+12:42:39 | INFO: Finished glTF 2.0 export in 5.495222091674805 s
+
+[ 31.54s] GLB exported: /Users/deepakkumarrai/Documents/Blender-Antigravity/SacredForestTemples.glb  (21.33 MB)
+
+Blender quit

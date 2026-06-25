@@ -1,0 +1,32 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [09:43:44.704, client_lib.py:125]
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:30:49)
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+WARN (bgl): source/blender/python/generic/bgl.cc:2673 BPyInit_bgl: 'bgl' imported without an OpenGL backend. Please update your add-ons to use the 'gpu' module.
+BlenderMCP addon registered
+register_class(...):
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+Created history step 78f8dec1-4f58-410d-8501-746057c4d4ce
+ℹ️  blenderkit: Created new search history step [09:43:44.729, search.py:1736]
+INFO Draco mesh compression is available, use library at /Applications/Blender.app/Contents/Resources/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.dylib
+09:43:44 | INFO: Starting glTF 2.0 export
+09:43:44 | INFO: Extracting primitive: Text
+09:43:45 | INFO: Primitives created: 2
+09:43:45 | INFO: Extracting primitive: Text.001
+09:43:45 | INFO: Primitives created: 1
+09:43:45 | INFO: Extracting primitive: Cylinder
+09:43:45 | INFO: Primitives created: 1
+09:43:45 | INFO: Extracting primitive: Blade_Blue
+09:43:45 | INFO: Primitives created: 1
+09:43:45 | INFO: Extracting primitive: Blade_Gold
+09:43:45 | INFO: Primitives created: 1
+09:43:45 | INFO: Extracting primitive: Blade_Navy
+09:43:45 | INFO: Primitives created: 1
+09:43:45 | INFO: Finished glTF 2.0 export in 0.21631097793579102 s
+
+GLB exported: /Users/deepakkumarrai/Documents/Blender-Antigravity/webapp/jobs/397c77dd/logo.glb
+ℹ️  blenderkit: Unregistering BlenderKit add-on [09:43:45.120, __init__.py:2553]
+BlenderMCP addon unregistered
+
+Blender quit

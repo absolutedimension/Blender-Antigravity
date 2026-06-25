@@ -1,0 +1,45 @@
+# Large binary assets (use Git LFS or external storage)
+*.blend
+*.blend1
+*.fbx
+*.glb
+*.gltf
+*.usd
+*.usda
+*.usdc
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.hdr
+
+# Secrets
+.env
+.env.local
+*.env
+*.pem
+*.key
+
+# Unity/Blender temp
+*.tmp
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+*.zip

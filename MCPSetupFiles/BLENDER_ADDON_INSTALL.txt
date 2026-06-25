@@ -1,0 +1,130 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║          HOW TO INSTALL BLENDER MCP ADD-ON (5 MINUTES)           ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 1: OPEN BLENDER                                              │
+└───────────────────────────────────────────────────────────────────┘
+
+  • Launch Blender from Applications or Launchpad
+  • Wait for Blender to fully load
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 2: OPEN PREFERENCES                                          │
+└───────────────────────────────────────────────────────────────────┘
+
+  Click: Edit → Preferences
+  
+  (Or press: Cmd + , on Mac)
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 3: GO TO ADD-ONS                                             │
+└───────────────────────────────────────────────────────────────────┘
+
+  In the Preferences window:
+  • Look at the left sidebar
+  • Click on: "Add-ons"
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 4: INSTALL THE ADD-ON FILE                                   │
+└───────────────────────────────────────────────────────────────────┘
+
+  1. Click the "Install..." button
+     (Located in the top-right corner of the window)
+  
+  2. A file browser will open
+     Navigate to:
+     /Users/deepakkumarrai/Documents/ProceduralInBlender/
+  
+  3. Select the file:
+     blender_mcp_addon.py
+  
+  4. Click "Install Add-on" button
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 5: ENABLE THE ADD-ON                                         │
+└───────────────────────────────────────────────────────────────────┘
+
+  1. In the search box at the top, type: MCP
+  
+  2. You should see: "Interface: Blender MCP"
+  
+  3. Check the ✓ checkbox next to it
+  
+  4. The add-on is now ENABLED!
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ STEP 6: VERIFY IT'S WORKING                                       │
+└───────────────────────────────────────────────────────────────────┘
+
+  1. Go back to the main Blender window (3D Viewport)
+  
+  2. Press the 'N' key to show the sidebar
+     (If sidebar is already visible, that's fine)
+  
+  3. Look for a new tab called: "Blender MCP"
+     (It might have a gear icon)
+  
+  4. Click on the "Blender MCP" tab
+  
+  5. You should see a panel with buttons like:
+     • "Start MCP Server" or "Connect"
+     • Connection status indicator
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│ ✅ SUCCESS!                                                        │
+└───────────────────────────────────────────────────────────────────┘
+
+  The add-on is installed and ready!
+  
+  Next steps:
+  1. Start the MCP server (see NEXT_STEPS.md)
+  2. Click "Connect" in the Blender MCP panel
+  3. Start creating with AI!
+
+
+═══════════════════════════════════════════════════════════════════
+
+QUICK REFERENCE:
+
+File to install:
+/Users/deepakkumarrai/Documents/ProceduralInBlender/blender_mcp_addon.py
+
+Menu path:
+Edit → Preferences → Add-ons → Install...
+
+Search for:
+"MCP" or "Blender MCP"
+
+After installation:
+Press 'N' in 3D Viewport → Look for "Blender MCP" tab
+
+═══════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+
+❓ Can't find "Blender MCP" tab?
+   • Press 'N' to toggle sidebar
+   • Check if add-on is enabled (green checkmark)
+   • Restart Blender
+
+❓ Add-on won't install?
+   • Make sure you selected blender_mcp_addon.py
+   • Check Blender version (need 3.0+)
+   • Try restarting Blender
+
+❓ Connection button doesn't work?
+   • Make sure MCP server is running first
+   • Check terminal shows "Waiting for connections..."
+   • Try clicking "Connect" again
+
+═══════════════════════════════════════════════════════════════════
+
+Need more help? See: NEXT_STEPS.md
+

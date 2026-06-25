@@ -1,0 +1,39 @@
+{
+  "brand_name": "TrigunAI",
+  "tagline": "INNOVATIONS",
+  "shape_type": "triskelion",
+  "blade_count": 3,
+  "colors": {
+    "primary": [
+      0.02,
+      0.07,
+      0.42
+    ],
+    "secondary": [
+      0.04,
+      0.46,
+      0.9
+    ],
+    "accent": [
+      0.82,
+      0.6,
+      0.03
+    ],
+    "background": [
+      0.01,
+      0.02,
+      0.07
+    ]
+  },
+  "style": "metallic",
+  "has_circuit_pattern": true,
+  "text_split": {
+    "part1": "Trigun",
+    "part2": "AI",
+    "split_index": 6
+  },
+  "roughness": 0.09,
+  "metallic": 0.9,
+  "emit_strength": 2.5,
+  "description": "Premium metallic triskelion with circuit board patterns and Fresnel rim glow"
+}

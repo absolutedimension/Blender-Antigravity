@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+    <stop offset="0%" stop-color="#0a1535"/>
+    <stop offset="100%" stop-color="#020510"/>
+  </radialGradient>
+
+  <!-- Blade gradients -->
+  <linearGradient id="gNav" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d2a7a"/>
+    <stop offset="60%" stop-color="#0a1f5e"/>
+    <stop offset="100%" stop-color="#061240"/>
+  </linearGradient>
+  <linearGradient id="gBlu" x1="100%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1a8fe8"/>
+    <stop offset="50%" stop-color="#0d75c5"/>
+    <stop offset="100%" stop-color="#0757a0"/>
+  </linearGradient>
+  <linearGradient id="gGld" x1="0%" y1="100%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#5a4200"/>
+    <stop offset="50%" stop-color="#c49a05"/>
+    <stop offset="100%" stop-color="#f0c420"/>
+  </linearGradient>
+
+  <!-- Rim glow filter -->
+  <filter id="rimGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+    <feFlood flood-color="#4488ff" flood-opacity="0.6" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="rimGlow2" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+    <feFlood flood-color="#88ddff" flood-opacity="0.5" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="rimGlow3" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+    <feFlood flood-color="#ffd700" flood-opacity="0.5" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="textGlow">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+    <feFlood flood-color="#2255ff" flood-opacity="0.7" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="goldGlow">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+    <feFlood flood-color="#c49a05" flood-opacity="0.7" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Animated spin for logo group -->
+  <style>
+    .logo-group { transform-origin: 200px 195px; animation: spin 8s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .circuit-dot { animation: pulse 2s ease-in-out infinite; }
+    .circuit-dot.d1 { animation-delay: 0s; }
+    .circuit-dot.d2 { animation-delay: 0.66s; }
+    .circuit-dot.d3 { animation-delay: 1.33s; }
+    @keyframes pulse {
+      0%,100% { opacity:0.4; r:3; }
+      50%  { opacity:1.0; r:5; }
+    }
+    .text-trigun { animation: fadeUp 1s ease-out 0.5s both; }
+    .text-innov  { animation: fadeUp 1s ease-out 0.8s both; }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+  </style>
+</defs>
+
+<!-- Background -->
+<rect width="400" height="520" fill="url(#bg)"/>
+
+<!-- Dark circle base -->
+<circle cx="200" cy="195" r="158" fill="#07101f" opacity="0.85"/>
+
+<g class="logo-group">
+  <path d="M 200.00,-47.49 L 191.89,-33.44 L 184.65,-20.89 L 178.13,-9.60 L 172.21,0.64 L 166.81,9.99 L 161.85,18.59 L 157.26,26.54 L 152.99,33.94 L 149.00,40.84 L 145.26,47.33 L 141.73,53.44 L 138.39,59.22 L 135.22,64.72 L 132.19,69.97 L 129.29,74.99 L 126.50,79.82 L 123.82,84.47 L 121.22,88.96 L 118.70,93.32 L 116.26,97.56 L 113.87,101.70 L 111.53,105.74 L 109.24,109.71 L 106.99,113.61 L 104.77,117.46 L 102.57,121.27 L 100.39,125.04 L 98.23,128.78 L 96.08,132.51 L 93.92,136.24 L 91.77,139.97 L 89.61,143.72 L 87.43,147.49 L 85.23,151.30 L 83.01,155.14 L 80.76,159.05 L 78.47,163.01 L 76.13,167.06 L 73.74,171.19 L 71.30,175.43 L 68.78,179.79 L 66.18,184.29 L 63.50,188.94 L 60.71,193.76 L 57.81,198.79 L 54.78,204.03 L 51.61,209.53 L 48.27,215.32 L 44.74,221.43 L 41.00,227.91 L 37.01,234.82 L 32.74,242.21 L 28.15,250.16 L 23.19,258.76 L 17.79,268.12 L 11.87,278.36 L 5.35,289.65 L -1.89,302.19 L -10.00,316.24 L 7.32,301.12 L 25.85,285.07 L 45.59,268.09 L 66.59,250.21 L 88.91,231.48 L 112.69,212.03 L 138.19,192.44 L 165.36,175.00 L 165.72,174.39 L 166.09,173.78 L 166.47,173.18 L 166.86,172.59 L 167.27,172.01 L 167.68,171.43 L 168.10,170.86 L 168.54,170.30 L 168.98,169.74 L 169.43,169.20 L 169.90,168.66 L 170.37,168.13 L 170.85,167.61 L 171.34,167.09 L 171.84,166.59 L 172.35,166.10 L 172.87,165.61 L 173.39,165.13 L 173.93,164.66 L 174.47,164.21 L 175.02,163.76 L 175.58,163.32 L 176.15,162.89 L 176.72,162.47 L 177.30,162.07 L 177.89,161.67 L 178.48,161.28 L 179.08,160.90 L 179.69,160.54 L 180.31,160.18 L 180.93,159.84 L 181.56,159.51 L 182.19,159.18 L 182.83,158.87 L 183.47,158.57 L 184.12,158.29 L 184.77,158.01 L 185.43,157.75 L 186.10,157.49 L 186.76,157.25 L 187.44,157.02 L 188.11,156.81 L 188.79,156.60 L 189.48,156.41 L 190.16,156.23 L 190.85,156.06 L 191.54,155.90 L 192.24,155.76 L 192.94,155.63 L 193.64,155.51 L 194.34,155.40 L 195.04,155.31 L 195.75,155.23 L 196.45,155.16 L 197.16,155.10 L 197.87,155.06 L 198.58,155.03 L 199.29,155.01 L 200.00,155.00 L 200.00,126.19 L 200.00,98.38 L 200.00,71.57 L 200.00,45.76 L 200.00,20.95 L 200.00,-2.87 L 200.00,-25.68 Z" fill="url(#gNav)" filter="url(#rimGlow)" opacity="0.95"/>
+  <path d="M -10.00,316.24 L 6.22,316.24 L 20.71,316.24 L 33.74,316.24 L 45.57,316.24 L 56.37,316.24 L 66.30,316.24 L 75.48,316.24 L 84.02,316.24 L 92.00,316.24 L 99.48,316.24 L 106.54,316.24 L 113.22,316.24 L 119.57,316.24 L 125.63,316.24 L 131.43,316.24 L 137.00,316.24 L 142.37,316.24 L 147.56,316.24 L 152.59,316.24 L 157.49,316.24 L 162.26,316.24 L 166.94,316.24 L 171.52,316.24 L 176.02,316.24 L 180.47,316.24 L 184.86,316.24 L 189.21,316.24 L 193.54,316.24 L 197.85,316.24 L 202.15,316.24 L 206.46,316.24 L 210.79,316.24 L 215.14,316.24 L 219.53,316.24 L 223.98,316.24 L 228.48,316.24 L 233.06,316.24 L 237.74,316.24 L 242.51,316.24 L 247.41,316.24 L 252.44,316.24 L 257.63,316.24 L 263.00,316.24 L 268.57,316.24 L 274.37,316.24 L 280.43,316.24 L 286.78,316.24 L 293.46,316.24 L 300.52,316.24 L 308.00,316.24 L 315.98,316.24 L 324.52,316.24 L 333.70,316.24 L 343.63,316.24 L 354.43,316.24 L 366.26,316.24 L 379.29,316.24 L 393.78,316.24 L 410.00,316.24 L 388.24,308.80 L 365.08,300.79 L 340.50,292.18 L 314.52,282.93 L 287.13,272.97 L 258.41,262.10 L 228.68,249.81 L 200.00,235.00 L 199.29,234.99 L 198.58,234.97 L 197.87,234.94 L 197.16,234.90 L 196.45,234.84 L 195.75,234.77 L 195.04,234.69 L 194.34,234.60 L 193.64,234.49 L 192.94,234.37 L 192.24,234.24 L 191.54,234.10 L 190.85,233.94 L 190.16,233.77 L 189.48,233.59 L 188.79,233.40 L 188.11,233.19 L 187.44,232.98 L 186.76,232.75 L 186.10,232.51 L 185.43,232.25 L 184.77,231.99 L 184.12,231.71 L 183.47,231.43 L 182.83,231.13 L 182.19,230.82 L 181.56,230.49 L 180.93,230.16 L 180.31,229.82 L 179.69,229.46 L 179.08,229.10 L 178.48,228.72 L 177.89,228.33 L 177.30,227.93 L 176.72,227.53 L 176.15,227.11 L 175.58,226.68 L 175.02,226.24 L 174.47,225.79 L 173.93,225.34 L 173.39,224.87 L 172.87,224.39 L 172.35,223.90 L 171.84,223.41 L 171.34,222.91 L 170.85,222.39 L 170.37,221.87 L 169.90,221.34 L 169.43,220.80 L 168.98,220.26 L 168.54,219.70 L 168.10,219.14 L 167.68,218.57 L 167.27,217.99 L 166.86,217.41 L 166.47,216.82 L 166.09,216.22 L 165.72,215.61 L 165.36,215.00 L 140.41,229.41 L 116.32,243.31 L 93.10,256.72 L 70.75,269.62 L 49.26,282.03 L 28.64,293.93 L 8.89,305.34 Z" fill="url(#gGld)" filter="url(#rimGlow3)" opacity="0.95"/>
+  <path d="M 410.00,316.24 L 401.89,302.19 L 394.65,289.65 L 388.13,278.36 L 382.21,268.12 L 376.81,258.76 L 371.85,250.16 L 367.26,242.21 L 362.99,234.82 L 359.00,227.91 L 355.26,221.43 L 351.73,215.32 L 348.39,209.53 L 345.22,204.03 L 342.19,198.79 L 339.29,193.76 L 336.50,188.94 L 333.82,184.29 L 331.22,179.79 L 328.70,175.43 L 326.26,171.19 L 323.87,167.06 L 321.53,163.01 L 319.24,159.05 L 316.99,155.14 L 314.77,151.30 L 312.57,147.49 L 310.39,143.72 L 308.23,139.97 L 306.08,136.24 L 303.92,132.51 L 301.77,128.78 L 299.61,125.04 L 297.43,121.27 L 295.23,117.46 L 293.01,113.61 L 290.76,109.71 L 288.47,105.74 L 286.13,101.70 L 283.74,97.56 L 281.30,93.32 L 278.78,88.96 L 276.18,84.47 L 273.50,79.82 L 270.71,74.99 L 267.81,69.97 L 264.78,64.72 L 261.61,59.22 L 258.27,53.44 L 254.74,47.33 L 251.00,40.84 L 247.01,33.94 L 242.74,26.54 L 238.15,18.59 L 233.19,9.99 L 227.79,0.64 L 221.87,-9.60 L 215.35,-20.89 L 208.11,-33.44 L 200.00,-47.49 L 204.44,-24.93 L 209.08,-0.86 L 213.91,24.73 L 218.89,51.86 L 223.96,80.56 L 228.91,110.87 L 233.12,142.76 L 234.64,175.00 L 234.99,175.62 L 235.33,176.24 L 235.66,176.87 L 235.97,177.51 L 236.28,178.15 L 236.57,178.80 L 236.85,179.45 L 237.12,180.10 L 237.38,180.76 L 237.63,181.43 L 237.86,182.10 L 238.09,182.77 L 238.30,183.45 L 238.50,184.13 L 238.68,184.82 L 238.86,185.51 L 239.02,186.20 L 239.17,186.89 L 239.31,187.59 L 239.43,188.29 L 239.55,188.99 L 239.65,189.69 L 239.73,190.40 L 239.81,191.10 L 239.87,191.81 L 239.92,192.52 L 239.96,193.23 L 239.99,193.94 L 240.00,194.65 L 240.00,195.35 L 239.99,196.06 L 239.96,196.77 L 239.92,197.48 L 239.87,198.19 L 239.81,198.90 L 239.73,199.60 L 239.65,200.31 L 239.55,201.01 L 239.43,201.71 L 239.31,202.41 L 239.17,203.11 L 239.02,203.80 L 238.86,204.49 L 238.68,205.18 L 238.50,205.87 L 238.30,206.55 L 238.09,207.23 L 237.86,207.90 L 237.63,208.57 L 237.38,209.24 L 237.12,209.90 L 236.85,210.55 L 236.57,211.20 L 236.28,211.85 L 235.97,212.49 L 235.66,213.13 L 235.33,213.76 L 234.99,214.38 L 234.64,215.00 L 259.59,229.41 L 283.68,243.31 L 306.90,256.72 L 329.25,269.62 L 350.74,282.03 L 371.36,293.93 L 391.11,305.34 Z" fill="url(#gBlu)" filter="url(#rimGlow2)" opacity="0.95"/>
+  <circle class="circuit-dot d1" cx="162" cy="107" r="3.5" fill="#55aaff" opacity="0.9"/>
+  <circle class="circuit-dot d1" cx="142" cy="135" r="3.5" fill="#55aaff" opacity="0.9"/>
+  <circle class="circuit-dot d1" cx="178" cy="130" r="3.5" fill="#55aaff" opacity="0.9"/>
+  <circle class="circuit-dot d1" cx="150" cy="87" r="3.5" fill="#55aaff" opacity="0.9"/>
+  <circle class="circuit-dot d1" cx="128" cy="117" r="3.5" fill="#55aaff" opacity="0.9"/>
+  <line x1="162" y1="107" x2="142" y2="135" stroke="#55aaff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="142" y1="135" x2="178" y2="130" stroke="#55aaff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="150" y1="87" x2="162" y2="107" stroke="#55aaff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="128" y1="117" x2="142" y2="135" stroke="#55aaff" stroke-width="1.2" opacity="0.7"/>
+  <circle class="circuit-dot d2" cx="188" cy="250" r="3.5" fill="#ffd700" opacity="0.9"/>
+  <circle class="circuit-dot d2" cx="222" cy="263" r="3.5" fill="#ffd700" opacity="0.9"/>
+  <circle class="circuit-dot d2" cx="162" cy="240" r="3.5" fill="#ffd700" opacity="0.9"/>
+  <circle class="circuit-dot d2" cx="205" cy="243" r="3.5" fill="#ffd700" opacity="0.9"/>
+  <circle class="circuit-dot d2" cx="150" cy="257" r="3.5" fill="#ffd700" opacity="0.9"/>
+  <line x1="188" y1="250" x2="222" y2="263" stroke="#ffd700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="162" y1="240" x2="188" y2="250" stroke="#ffd700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="205" y1="243" x2="222" y2="263" stroke="#ffd700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="150" y1="257" x2="162" y2="240" stroke="#ffd700" stroke-width="1.2" opacity="0.7"/>
+  <circle class="circuit-dot d3" cx="255" cy="153" r="3.5" fill="#88eeff" opacity="0.9"/>
+  <circle class="circuit-dot d3" cx="272" cy="177" r="3.5" fill="#88eeff" opacity="0.9"/>
+  <circle class="circuit-dot d3" cx="240" cy="177" r="3.5" fill="#88eeff" opacity="0.9"/>
+  <circle class="circuit-dot d3" cx="282" cy="157" r="3.5" fill="#88eeff" opacity="0.9"/>
+  <circle class="circuit-dot d3" cx="260" cy="203" r="3.5" fill="#88eeff" opacity="0.9"/>
+  <line x1="255" y1="153" x2="272" y2="177" stroke="#88eeff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="255" y1="153" x2="240" y2="177" stroke="#88eeff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="282" y1="157" x2="272" y2="177" stroke="#88eeff" stroke-width="1.2" opacity="0.7"/>
+  <line x1="272" y1="177" x2="260" y2="203" stroke="#88eeff" stroke-width="1.2" opacity="0.7"/>
+</g>
+
+<g class="text-trigun">
+  <text x="200" y="385" text-anchor="middle" font-family="Arial,sans-serif"
+        font-size="36" font-weight="700" filter="url(#textGlow)">
+    <tspan fill="#1a3a99">Trigun</tspan><tspan fill="#1a8fe8">AI</tspan>
+  </text>
+</g>
+<g class="text-innov">
+  <text x="200" y="415" text-anchor="middle" font-family="Arial,sans-serif"
+        font-size="11" font-weight="600" letter-spacing="4" fill="#c49a05"
+        filter="url(#goldGlow)">— INNOVATIONS —</text>
+</g>
+
+</svg>

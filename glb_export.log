@@ -1,0 +1,74 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [01:21:55.067, client_lib.py:125]
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:30:49)
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+WARN (bgl): source/blender/python/generic/bgl.cc:2673 BPyInit_bgl: 'bgl' imported without an OpenGL backend. Please update your add-ons to use the 'gpu' module.
+BlenderMCP addon registered
+register_class(...):
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+Created history step f02b9d54-b1b5-4925-adec-c043658d1c9f
+ℹ️  blenderkit: Created new search history step [01:21:55.097, search.py:1736]
+[  0.41s] opened /Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene.blend
+[  0.43s] removed non-portable items, objs=2947
+[  1.67s] applied modifiers
+[  2.93s] made object-data single-user
+[  2.94s] groups by material: 21
+[ 14.26s] joined → 21 mesh objects
+[ 14.96s] normals recalculated, shading smoothed
+[ 19.62s] FINAL: 21 draw-call objects, 75466 tris
+Info: Saved as "vr_scene_optimised.blend"
+[ 19.82s] saved /Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene_optimised.blend
+INFO Draco mesh compression is available, use library at /Applications/Blender.app/Contents/Resources/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.dylib
+01:22:15 | INFO: Starting glTF 2.0 export
+01:22:15 | INFO: Extracting primitive: Plane
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: Plane.001
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: PathRibbon_m
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: TPL_PebbleG.001
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: TPL_PebbleC.001
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: Branch_0_0_m
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: TPL_Leaf.001
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: TPL_Blossom.001
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: Strand_m
+01:22:15 | INFO: Primitives created: 1
+01:22:15 | INFO: Extracting primitive: TPL_Glow.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_Flower.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_LilyDisc.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_LilyGlow.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_FireC.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_FireG.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: Mtn_Far_m
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: Mtn_Mid_m
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: Sphere
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: Sphere.002
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_CrysC.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Extracting primitive: TPL_CrysM.001
+01:22:16 | INFO: Primitives created: 1
+01:22:16 | INFO: Finished glTF 2.0 export in 1.3744549751281738 s
+
+[ 21.63s] exported /Users/deepakkumarrai/Documents/Blender-Antigravity/SacredForest.glb
+GLB size: 1.52 MB
+ℹ️  blenderkit: Unregistering BlenderKit add-on [01:22:16.755, __init__.py:2553]
+BlenderMCP addon unregistered
+Read blend: "/Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene.blend"
+
+Blender quit

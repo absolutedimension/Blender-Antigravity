@@ -1,0 +1,24 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [12:36:46.627, client_lib.py:125]
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:30:49)
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+WARN (bgl): source/blender/python/generic/bgl.cc:2673 BPyInit_bgl: 'bgl' imported without an OpenGL backend. Please update your add-ons to use the 'gpu' module.
+BlenderMCP addon registered
+register_class(...):
+Warning: 'PT_ShapekeyTransfer' does not contain '_PT_' with prefix and suffix
+Created history step 5177289d-3ac9-4d1d-9486-d6c2bc660bf2
+ℹ️  blenderkit: Created new search history step [12:36:46.649, search.py:1736]
+[  0.39s] opened vr_scene.blend  objs=2953
+[  0.43s] pack contains: ['Temple Stairs', 'Temple Small', 'Temple Pillar', 'Temple Large', 'Temple Arch', 'Forest Tree Stump']
+[  1.27s] appended 6 temple objects: ['Temple Stairs', 'Temple Small', 'Temple Pillar', 'Temple Large', 'Temple Arch', 'Forest Tree Stump']
+[  1.27s] matches: large=True small=True arch=True stairs=True pillar=True stump=True
+[  1.30s] shifted Tree of Life to (-12, -2, 0) area
+[  1.32s] temple/stump layout complete
+[  1.33s] placed 12 lamp orbs
+[  1.33s] camera repositioned to frame Temple Large
+[  2.07s] FINAL: 2974 mesh objs, 892585 tris
+Info: Saved as "vr_scene.blend"
+[  3.14s] saved /Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene.blend
+Read blend: "/Users/deepakkumarrai/Documents/Blender-Antigravity/vr_scene.blend"
+Fra:1 Mem:892.89M (Peak 1153.23M) | Time:00:42.92 | Rendering 1 / 91 samples

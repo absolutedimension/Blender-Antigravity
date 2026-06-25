@@ -1,0 +1,16 @@
+{
+  "name": "@trigunai/studio-sdk",
+  "version": "1.0.0",
+  "description": "TrigunAI Studio SDK — 3D Logo Generator + Speaking Avatar",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "type": "module",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "keywords": ["trigunai", "3d-logo", "lip-sync", "sadtalker", "webgl", "spiritual"]
+}
